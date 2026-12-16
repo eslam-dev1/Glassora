@@ -1,4 +1,7 @@
 # Glassora
+- Repository: https://github.com/eslam-dev1/Glassora
+- Release `v1.0.0`: https://github.com/eslam-dev1/Glassora/releases/tag/v1.0.0
+- Clone: `git clone https://github.com/eslam-dev1/Glassora.git`
 
 > Production-ready, high-performance glassmorphism UI library and showcase sample app for Android, built with Kotlin, Jetpack Compose, and Material 3.
 
