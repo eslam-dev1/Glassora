@@ -19,8 +19,14 @@ class ExampleRobolectricTest {
     }
 
     @Test
-    fun glassora_spec_clampingKeepsValuesInRange() {
-        val spec = GlassSpec(tintAlpha = 1.0f).clamped()
-        assertEquals(1.0f, spec.tintAlpha, 0.001f)
+    fun glassora_spec_clampingKeepsOutOfRangeValuesInRange() {
+        val validSpec = GlassSpec(tintAlpha = 1.0f).clamped()
+        assertEquals(1.0f, validSpec.tintAlpha, 0.001f)
+
+        val aboveMaxSpec = GlassSpec(tintAlpha = 1.5f).clamped()
+        assertEquals(1.0f, aboveMaxSpec.tintAlpha, 0.001f)
+
+        val belowMinSpec = GlassSpec(tintAlpha = -0.2f).clamped()
+        assertEquals(0.0f, belowMinSpec.tintAlpha, 0.001f)
     }
 }

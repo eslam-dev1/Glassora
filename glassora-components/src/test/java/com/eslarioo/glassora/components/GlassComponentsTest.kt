@@ -12,7 +12,7 @@ class GlassComponentsTest {
 
     @Test
     fun glassBottomBarMode_hasExpectedVariants() {
-        val modes = GlassBottomBarMode.values()
+        val modes = GlassBottomBarMode.entries
         assertEquals(2, modes.size)
         assertEquals(GlassBottomBarMode.FloatingPill, modes[0])
         assertEquals(GlassBottomBarMode.Docked, modes[1])

@@ -52,7 +52,7 @@ fun Modifier.glassoraSurface(
         properties["shape"] = shape
     }
 ) {
-    val effectiveSpec = spec ?: LocalGlassSpec.current
+    val effectiveSpec = (spec ?: LocalGlassSpec.current).clamped()
     val effectiveShape = shape ?: effectiveSpec.resolvedShape()
     val isInspection = LocalInspectionMode.current
     val density = LocalDensity.current

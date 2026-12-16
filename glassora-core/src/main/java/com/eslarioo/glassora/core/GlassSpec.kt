@@ -42,14 +42,6 @@ data class GlassSpec(
     val shape: Shape? = null,
     val reducedMotionFallback: Boolean = false
 ) {
-    init {
-        require(tintAlpha in 0f..1f) { "tintAlpha must be between 0.0 and 1.0, was: $tintAlpha" }
-        require(borderAlpha in 0f..1f) { "borderAlpha must be between 0.0 and 1.0, was: $borderAlpha" }
-        require(specularAlpha in 0f..1f) { "specularAlpha must be between 0.0 and 1.0, was: $specularAlpha" }
-        require(noiseAlpha in 0f..1f) { "noiseAlpha must be between 0.0 and 1.0, was: $noiseAlpha" }
-        require(borderWidthDp >= 0.dp) { "borderWidthDp must be non-negative" }
-        require(blurRadiusDp >= 0.dp) { "blurRadiusDp must be non-negative" }
-    }
 
     /**
      * Resolves the effective shape of the glass surface.
@@ -59,16 +51,20 @@ data class GlassSpec(
     /**
      * Returns a copy with all values clamped into their valid safe physical domains.
      */
-    fun clamped(): GlassSpec = copy(
-        blurRadiusDp = maxOf(0.dp, blurRadiusDp),
-        tintAlpha = tintAlpha.coerceIn(0f, 1f),
-        borderAlpha = borderAlpha.coerceIn(0f, 1f),
-        borderWidthDp = maxOf(0.dp, borderWidthDp),
-        specularAngleDeg = ((specularAngleDeg % 360f) + 360f) % 360f,
-        specularAlpha = specularAlpha.coerceIn(0f, 1f),
-        noiseAlpha = noiseAlpha.coerceIn(0f, 1f),
-        cornerRadiusDp = maxOf(0.dp, cornerRadiusDp)
-    )
+    fun clamped(): GlassSpec {
+        val wrappedAngle = ((specularAngleDeg % 360f) + 360f) % 360f
+        val normalizedAngle = if (wrappedAngle >= 360f) 0f else wrappedAngle
+        return copy(
+            blurRadiusDp = maxOf(0.dp, blurRadiusDp),
+            tintAlpha = tintAlpha.coerceIn(0f, 1f),
+            borderAlpha = borderAlpha.coerceIn(0f, 1f),
+            borderWidthDp = maxOf(0.dp, borderWidthDp),
+            specularAngleDeg = normalizedAngle,
+            specularAlpha = specularAlpha.coerceIn(0f, 1f),
+            noiseAlpha = noiseAlpha.coerceIn(0f, 1f),
+            cornerRadiusDp = maxOf(0.dp, cornerRadiusDp)
+        )
+    }
 }
 
 /**

@@ -27,22 +27,43 @@ class GlassSpecTest {
 
     @Test
     fun glassSpec_clamped_boundsAllValues() {
-        val unconstrainedSpec = GlassSpec(
+        val highSpec = GlassSpec(
             blurRadiusDp = 10.dp,
-            tintAlpha = 1.0f,
-            borderAlpha = 1.0f,
-            specularAlpha = 1.0f,
-            noiseAlpha = 1.0f
-        ).copy(
-            specularAngleDeg = 450f // > 360
-        )
+            tintAlpha = 1.5f,
+            borderAlpha = 1.8f,
+            specularAngleDeg = 450f, // > 360
+            specularAlpha = 1.4f,
+            noiseAlpha = 2.0f
+        ).clamped()
 
-        val clamped = unconstrainedSpec.clamped()
-        assertEquals(90f, clamped.specularAngleDeg, 0.001f)
-        assertTrue(clamped.tintAlpha in 0f..1f)
-        assertTrue(clamped.borderAlpha in 0f..1f)
-        assertTrue(clamped.specularAlpha in 0f..1f)
-        assertTrue(clamped.noiseAlpha in 0f..1f)
+        assertEquals(90f, highSpec.specularAngleDeg, 0.001f)
+        assertEquals(1.0f, highSpec.tintAlpha, 0.001f)
+        assertEquals(1.0f, highSpec.borderAlpha, 0.001f)
+        assertEquals(1.0f, highSpec.specularAlpha, 0.001f)
+        assertEquals(1.0f, highSpec.noiseAlpha, 0.001f)
+
+        val lowSpec = GlassSpec(
+            blurRadiusDp = (-8).dp,
+            tintAlpha = -0.2f,
+            borderAlpha = -0.5f,
+            borderWidthDp = (-2).dp,
+            specularAngleDeg = -45f,
+            specularAlpha = -0.1f,
+            noiseAlpha = -0.3f,
+            cornerRadiusDp = (-4).dp
+        ).clamped()
+
+        assertEquals(0.dp, lowSpec.blurRadiusDp)
+        assertEquals(0.0f, lowSpec.tintAlpha, 0.001f)
+        assertEquals(0.0f, lowSpec.borderAlpha, 0.001f)
+        assertEquals(0.dp, lowSpec.borderWidthDp)
+        assertEquals(315f, lowSpec.specularAngleDeg, 0.001f)
+        assertEquals(0.0f, lowSpec.specularAlpha, 0.001f)
+        assertEquals(0.0f, lowSpec.noiseAlpha, 0.001f)
+        assertEquals(0.dp, lowSpec.cornerRadiusDp)
+
+        val tinyNegativeAngleSpec = GlassSpec(specularAngleDeg = -1e-9f).clamped()
+        assertEquals(0.0f, tinyNegativeAngleSpec.specularAngleDeg, 0.001f)
     }
 
     @Test
