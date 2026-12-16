@@ -96,7 +96,10 @@ Box(
 - **`GlassPresets.VibrantGlass`**: High-vibrancy crystalline glass pane with iridescent borders for hero items (`blur = 32.dp`, `tintAlpha = 0.26f`).
 - **`GlassPresets.DarkObsidianGlass`**: Deep smoky obsidian glass tuned for dark themes (`blur = 28.dp`, `tintAlpha = 0.65f`).
 
----
+---## Preview
+
+UI screenshots and Playground captures for **Glassora** will be added in an upcoming release update. In the meantime, you can inspect the live Compose implementation in the `:app` showcase module or see the glass aesthetic in action via **GlassCalc** (`com.eslarioo.glasscalc`).
+
 
 ## Screenshots & Gallery
 
