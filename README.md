@@ -4,7 +4,7 @@
 - Clone: `git clone https://github.com/eslam-dev1/Glassora.git`
 
 > Production-ready, high-performance glassmorphism UI library and showcase sample app for Android, built with Kotlin, Jetpack Compose, and Material 3.
-
+[![CI](https://github.com/eslam-dev1/Glassora/actions/workflows/ci.yml/badge.svg)](https://github.com/eslam-dev1/Glassora/actions/workflows/ci.yml)
 [![CI](https://github.com/eslarioo/glassora/actions/workflows/ci.yml/badge.svg)](https://github.com/eslarioo/glassora/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Maven Central](https://img.shields.io/badge/JitPack-v1.0.0-green.svg)](https://jitpack.io/#eslarioo/glassora)
